@@ -11,7 +11,7 @@ export type BoxComponentProps<C extends ElementType> = {
 
 export type BoxProps<C extends ElementType, P = {}> = PropsWithChildren &
   BoxComponentProps<C> &
-  Omit<ComponentPropsWithoutRef<C>, keyof BoxComponentProps<C> & P> &
+  Omit<ComponentPropsWithoutRef<C>, keyof BoxComponentProps<C> & keyof P> &
   P;
 
 export const Box = <C extends ElementType = "div", P = {}>({

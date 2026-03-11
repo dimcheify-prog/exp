@@ -9,10 +9,9 @@ type ButtonBaseProps = {
 
 type ButtonProps<C extends ElementType> = BoxProps<C, ButtonBaseProps>;
 
-export const Button = <C extends ElementType>(props: ButtonProps<C>) => {
-  const { children, component, ...rest } = props;
+export const Button = <C extends ElementType>({children, component, ...rest}: ButtonProps<C>) => {
   return (
-    <Box component={component} {...rest}>
+    <Box component={component || 'button'} {...rest as any}>
       {children}
     </Box>
   );
